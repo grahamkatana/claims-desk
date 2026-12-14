@@ -1,0 +1,25 @@
+# Coolify: its proxy terminates HTTPS and routes to api:8000, so nothing is published on the host.
+# Secrets are Coolify environment variables, never files in the repo (names in .env.example).
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 128
+    environment:
+      CD_API_TOKEN: ${CD_API_TOKEN:?set CD_API_TOKEN}
+      CD_SEARCH_ENDPOINT: ${CD_SEARCH_ENDPOINT:?}
+      CD_SEARCH_KEY: ${CD_SEARCH_KEY:?}
+      CD_SEARCH_INDEX: ${CD_SEARCH_INDEX:-policies}
+      CD_DOCINTEL_ENDPOINT: ${CD_DOCINTEL_ENDPOINT:?}
+      CD_DOCINTEL_KEY: ${CD_DOCINTEL_KEY:?}
+      CD_OPENAI_ENDPOINT: ${CD_OPENAI_ENDPOINT:?}
+      CD_OPENAI_KEY: ${CD_OPENAI_KEY:?}
+      CD_CHAT_DEPLOYMENT: ${CD_CHAT_DEPLOYMENT:?}
+      CD_EMBED_DEPLOYMENT: ${CD_EMBED_DEPLOYMENT:?}
+    expose:
+      - "8000"

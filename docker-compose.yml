@@ -1,0 +1,13 @@
+# Local run: cp .env.example .env (fill it), then docker compose up -d --build. Published on this machine only.
+services:
+  api:
+    build: .
+    env_file: .env
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 128
+    ports:
+      - "127.0.0.1:8000:8000"
