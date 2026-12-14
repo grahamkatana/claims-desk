@@ -22,3 +22,19 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: scripts/check.sh
+
+  deploy:
+    name: Deploy to Coolify (main only, after checks)
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Trigger the Coolify deploy webhook
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COOLIFY_DEPLOY_URL: ${{ secrets.COOLIFY_DEPLOY_URL }}
+        run: |
+          if [ -z "$COOLIFY_TOKEN" ] || [ -z "$COOLIFY_DEPLOY_URL" ]; then
+            echo "Coolify secrets not set yet: skipping deploy."; exit 0
+          fi
+          curl --fail --silent --show-error -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_DEPLOY_URL"
