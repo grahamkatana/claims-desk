@@ -106,7 +106,8 @@ app/
     rules/service.py         excess, limits, waiting periods
 tests/                       mirrors app/: one test file per feature
 scripts/check.sh             security gate, run before every push and in CI
-docker-compose.yml           local run, published on 127.0.0.1 only
+docker-compose.yml           local run, published on 127.0.0.1:8810 only
+requests.http                every endpoint, including the requests that must fail
 docker-compose.coolify.yml   production on Coolify, secrets from Coolify
 tasks/  notes/               task list per slice, and a note per change
 ```
@@ -147,13 +148,15 @@ Make the API token with `python3 -c "import secrets; print(secrets.token_urlsafe
 uv run python -m app create-index                         # create or update the search index
 uv run python -m app ingest ~/policies/*.pdf              # read, chunk, embed and upload policy wordings
 uv run python -m app ask "Is hail damage to my car covered?"
-uv run uvicorn app.main:build --factory                   # the API on http://127.0.0.1:8000
-docker compose up -d --build                              # or the hardened container, on 127.0.0.1:8000
+uv run uvicorn app.main:build --factory --port 8810       # the API on http://127.0.0.1:8810
+docker compose up -d --build                              # or the hardened container, on 127.0.0.1:8810
 ```
 
 ## HTTP API
 
-Interactive docs are switched off in every environment; this section is the reference.
+Interactive docs are switched off in every environment; this section is the reference. For clickable requests,
+open [`requests.http`](requests.http) with the VS Code REST Client extension: it reads your token from `.env`, so
+no secret is ever typed into the file. Local runs use port 8810; inside the container the API listens on 8000.
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
@@ -161,7 +164,7 @@ Interactive docs are switched off in every environment; this section is the refe
 | POST | `/api/v1/ask` | Bearer token | A cited answer about the policy wording |
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/api/v1/ask \
+curl -s -X POST http://127.0.0.1:8810/api/v1/ask \
   -H "Authorization: Bearer $CD_API_TOKEN" -H "Content-Type: application/json" \
   -d '{"question": "What is the excess for windscreen claims?"}'
 ```
