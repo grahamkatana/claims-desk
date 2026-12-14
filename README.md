@@ -214,8 +214,9 @@ own auto-deploy stays off, so nothing reaches the server without passing the che
 
 ## Cost
 
-The project runs within a budget of R300 a month: AI Search on the Free tier, the free (F0) tiers of Document
-Intelligence and the language and safety services, small models, and a budget alert at R150 and R300. Nothing runs
+The project runs within a budget of R300 a month: AI Search on the Free tier, Document Intelligence on S0 (pay
+per page, only when ingesting; the free F0 tier analyses only the first 2 pages of each request), the free tiers of
+the language and safety services, small models, and a budget alert at R150 and R300. Nothing runs
 around the clock while it is in development.
 
 ## Test data

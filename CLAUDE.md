@@ -15,6 +15,7 @@ Claims assistant for insurance assessors on Azure (AI-103 study project). Rules 
 6. **Security.** `scripts/check.sh` (gitleaks, semgrep, trivy, tests) runs before every push
    (`git config core.hooksPath .githooks`) and in CI. Containers: non-root, read-only, `cap_drop: [ALL]`,
    `no-new-privileges`. Secrets only in `.env` (git-ignored) or Coolify env vars. No real claimant data, ever.
-7. **Budget.** Azure spend at most R300 a month: AI Search Free tier, F0 services, budget alerts, nothing always-on
+7. **Budget.** Azure spend at most R300 a month: AI Search Free tier, Document Intelligence S0 (F0 reads only 2 pages
+   per request), F0 for the other AI services, budget alerts, nothing always-on
    while learning.
 8. **Notes.** After each task write `notes/<topic>_DD_MM_YYYY.md` (what changed, why, how verified).
