@@ -3,7 +3,7 @@ from decimal import Decimal as D
 
 import pytest
 
-from claims.slices.rules.service import Excess, payout, waiting_period_passed
+from app.features.rules.service import Excess, payout, waiting_period_passed
 
 
 def test_fixed_excess_is_deducted():

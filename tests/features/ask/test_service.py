@@ -1,5 +1,5 @@
-from claims.slices.ask.service import NOT_FOUND, answer
-from claims.slices.retrieval.service import Hit
+from app.features.ask.service import NOT_FOUND, answer
+from app.features.retrieval.service import Hit
 
 HITS = [Hit(id="a", doc_id="pol1", page=4, text="Hail damage is covered.", score=1.0),
         Hit(id="b", doc_id="pol1", page=9, text="Excess is R2,500.", score=0.9)]

@@ -1,4 +1,4 @@
-from claims.slices.ingestion.chunker import chunk_pages
+from app.features.ingestion.chunker import chunk_pages
 
 
 def test_each_chunk_keeps_its_page_number():

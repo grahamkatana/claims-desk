@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
-from claims.slices.retrieval.service import Hit
+from app.features.retrieval.service import Hit
 
 NOT_FOUND = "I couldn't find this in the policy wording."
 SYSTEM = ("You answer questions about an insurance policy using ONLY the numbered sources. Cite every claim as [n]. "

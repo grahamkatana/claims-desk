@@ -5,7 +5,7 @@ from typing import Callable
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
-from claims.slices.ask.service import Answer
+from app.features.ask.service import Answer
 
 
 class AskIn(BaseModel):
@@ -30,3 +30,16 @@ def create_app(api_token: str, ask: Callable[[str], Answer]) -> FastAPI:
         return ask(body.question)
 
     return app
+
+
+def build() -> FastAPI:
+    """Production entry point: uvicorn app.main:build --factory (settings from the environment)."""
+    from app.core.azure import Azure
+    from app.core.config import Settings
+    from app.features.ask.service import answer
+    from app.features.retrieval.service import search
+
+    s = Settings()
+    az = Azure(s)
+    retrieve = lambda q: search(q, az.search, embed=lambda t: az.embed([t])[0], min_score=s.min_score)  # noqa: E731
+    return create_app(s.api_token.get_secret_value(), ask=lambda q: answer(q, retrieve, az.chat))

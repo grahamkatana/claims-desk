@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from claims.main import create_app
-from claims.slices.ask.service import Answer
+from app.main import create_app
+from app.features.ask.service import Answer
 
 TOKEN = "t" * 32
 

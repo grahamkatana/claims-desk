@@ -1,4 +1,4 @@
-from claims.slices.retrieval.service import Hit, index_definition, search
+from app.features.retrieval.service import Hit, index_definition, search
 
 
 class FakeClient:

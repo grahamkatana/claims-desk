@@ -16,7 +16,7 @@ docker run --rm -v "$PWD":/src:ro -v trivy-cache:/root/.cache aquasec/trivy:0.75
   --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
 
 step "tests"
-docker run --rm -v "$PWD/apps/api":/src:ro -w /tmp/w -e PYTHONPATH=src python:3.12-slim sh -c \
-  "cp -r /src/. . && pip install -q -r requirements.txt -r requirements-dev.txt && python -m pytest -q"
+docker run --rm -v "$PWD":/src:ro -w /tmp/w python:3.14-slim sh -c \
+  "cp -r /src/. . && rm -rf .venv && pip install -q uv==0.13.15 && uv sync -q --frozen && uv run pytest"
 
 printf '\nAll checks passed.\n'

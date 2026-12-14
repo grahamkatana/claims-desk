@@ -5,10 +5,12 @@ Claims assistant for insurance assessors on Azure (AI-103 study project). Rules 
 1. **Tasks first.** Split work into numbered tasks in `tasks/<topic>_DD_MM_YYYY.md`. One commit per task:
    `Task N: <name>`, ticked off in the same commit.
 2. **No AI attribution in commits.** Never add `Co-Authored-By` or "Generated with" lines to commits or PRs.
-3. **TDD.** Write the failing test first. Tests mock Azure at the edge (`claims/azure.py` is the only file that calls
-   Azure); everything else is plain Python and fully tested.
-4. **Vertical slices.** One folder per feature under `apps/api/src/claims/slices/`; logic in `service.py`, routes thin.
-5. **The model never does maths or dates.** Excess, limits and waiting periods come from `slices/rules`. Every answer
+3. **TDD.** Write the failing test first. Tests live in `tests/`, mirroring `app/`, and mock Azure at the edge
+   (`app/core/azure.py` is the only file that calls Azure). Run them with `uv run pytest`.
+4. **Vertical slices.** One folder per feature under `app/features/`; logic in `service.py`, routes thin.
+   Dependencies with uv only: `uv add <pkg>` (or `uv add --dev`), commit `uv.lock`; no requirements.txt.
+   `exclude-newer = "7 days"` in pyproject (semgrep enforces it): never install a release younger than a week.
+5. **The model never does maths or dates.** Excess, limits and waiting periods come from `app/features/rules`. Every answer
    cites a page or is withheld; no relevant hit means no model call.
 6. **Security.** `scripts/check.sh` (gitleaks, semgrep, trivy, tests) runs before every push
    (`git config core.hooksPath .githooks`) and in CI. Containers: non-root, read-only, `cap_drop: [ALL]`,
